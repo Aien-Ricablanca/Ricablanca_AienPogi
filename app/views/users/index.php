@@ -90,13 +90,6 @@
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     }
 
-    table {
-      width: 100%;
-      text-align: center;
-      border-collapse: collapse;
-      color: #333;
-    }
-
     th {
       background: #e8f5e9;
       color: #2e7d32;
@@ -107,7 +100,6 @@
     }
 
     td {
-      background: #fff;
       padding: 10px;
       border-bottom: 1px solid #e0e0e0;
       vertical-align: middle;
@@ -166,35 +158,6 @@
       transform: translateY(-1px);
     }
 
-    .search-form input {
-      border-radius: 8px;
-      border: 1px solid #c8e6c9;
-      background: #f9f9f9;
-      color: #333;
-    }
-
-    .search-form input:focus {
-      outline: none;
-      border-color: #4caf50;
-      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
-      background: #fff;
-    }
-
-    .search-form button {
-      background: linear-gradient(135deg, #43a047, #66bb6a);
-      border: none;
-      color: white;
-      font-weight: 600;
-      border-radius: 8px;
-      padding: 8px 16px;
-      transition: 0.3s;
-    }
-
-    .search-form button:hover {
-      background: linear-gradient(135deg, #388e3c, #57a856);
-      box-shadow: 0 4px 10px rgba(76, 175, 80, 0.25);
-    }
-
     .pagination-container {
       display: flex;
       justify-content: center;
@@ -221,12 +184,6 @@
     <?php endif; ?>
 
     <div class="table-card">
-      <form action="<?= site_url('users'); ?>" method="get" class="d-flex mb-3 search-form">
-        <?php $q = isset($_GET['q']) ? $_GET['q'] : ''; ?>
-        <input name="q" type="text" class="form-control me-2" placeholder="Search" value="<?= html_escape($q); ?>">
-        <button type="submit">Search</button>
-      </form>
-
       <div class="table-responsive">
         <table class="table table-bordered table-hover align-middle">
           <tr>
@@ -236,33 +193,42 @@
             <?php if ($logged_in_user['role'] === 'admin'): ?>
               <th>Password</th>
               <th>Role</th>
+              <th>Action</th>
+            <?php else: ?>
+              <th>Action</th>
             <?php endif; ?>
-            <th>Action</th>
           </tr>
-          <?php foreach ($user as $user): ?>
+
+          <?php foreach ($user as $u): ?>
           <tr>
-            <td><?= html_escape($user['id']); ?></td>
-            <td><?= html_escape($user['username']); ?></td>
-            <td><?= html_escape($user['email']); ?></td>
+            <td><?= html_escape($u['id']); ?></td>
+            <td><?= html_escape($u['username']); ?></td>
+            <td><?= html_escape($u['email']); ?></td>
             <?php if ($logged_in_user['role'] === 'admin'): ?>
               <td>*******</td>
-              <td><?= html_escape($user['role']); ?></td>
+              <td><?= html_escape($u['role']); ?></td>
+              <td>
+                <a href="<?= site_url('/users/update/'.$u['id']); ?>" class="btn-action btn-update">Update</a>
+                <a href="<?= site_url('/users/delete/'.$u['id']); ?>" class="btn-action btn-delete" onclick="return confirm('Are you sure you want to delete this user?');">Delete</a>
+              </td>
+            <?php else: ?>
+              <td>
+                <span class="text-muted">View Only</span>
+              </td>
             <?php endif; ?>
-            <td>
-              <a href="<?= site_url('/users/update/'.$user['id']); ?>" class="btn-action btn-update">Update</a>
-              <a href="<?= site_url('/users/delete/'.$user['id']); ?>" class="btn-action btn-delete">Delete</a>
-            </td>
           </tr>
           <?php endforeach; ?>
         </table>
       </div>
 
       <div class="pagination-container">
-        <?php echo $page; ?>
+        <?= $page; ?>
       </div>
     </div>
 
-    <a href="<?= site_url('users/create'); ?>" class="btn-create">+ Create New User</a>
+    <?php if ($logged_in_user['role'] === 'admin'): ?>
+      <a href="<?= site_url('users/create'); ?>" class="btn-create">+ Create New User</a>
+    <?php endif; ?>
   </div>
 </body>
 </html>
