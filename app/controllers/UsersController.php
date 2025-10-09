@@ -15,39 +15,34 @@ class UsersController extends Controller {
         $this->call->model('UsersModel');
     }
 
-    public function index()
-    {
-        // Check if logged in
-        if (!isset($_SESSION['user'])) {
-            redirect('/auth/login');
-            exit;
-        }
+   public function index() {
+    $logged_in_user = $_SESSION['user'];
+    $data['logged_in_user'] = $logged_in_user;
 
-        $logged_in_user = $_SESSION['user']; 
-        $data['logged_in_user'] = $logged_in_user;
+    // ✅ Keep the search query working
+    $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
+    $q = isset($_GET['q']) ? trim($_GET['q']) : ''; // keep search query
+    $records_per_page = 10;
 
-        // Pagination setup
-        $page = isset($_GET['page']) ? (int) $this->io->get('page') : 1;
-        $q = isset($_GET['q']) ? trim($this->io->get('q')) : '';
-        $records_per_page = 10;
+    $users = $this->UsersModel->page($q, $records_per_page, $page);
+    $data['user'] = $users['records'];
+    $total_rows = $users['total_rows'];
+    $data['q'] = $q; // ✅ pass query to view
 
-        $users = $this->UsersModel->page($q, $records_per_page, $page);
-        $data['user'] = $users['records'];
-        $total_rows = $users['total_rows'];
+    $this->pagination->set_options([
+        'first_link'     => '⏮ First',
+        'last_link'      => 'Last ⏭',
+        'next_link'      => 'Next →',
+        'prev_link'      => '← Prev',
+        'page_delimiter' => '&page='
+    ]);
+    $this->pagination->set_theme('custom');
+    $this->pagination->initialize($total_rows, $records_per_page, $page, 'users?q='.$q);
+    $data['page'] = $this->pagination->paginate();
 
-        $this->pagination->set_options([
-            'first_link'     => '⏮ First',
-            'last_link'      => 'Last ⏭',
-            'next_link'      => 'Next →',
-            'prev_link'      => '← Prev',
-            'page_delimiter' => '&page='
-        ]);
-        $this->pagination->set_theme('custom');
-        $this->pagination->initialize($total_rows, $records_per_page, $page, 'users?q='.$q);
-        $data['page'] = $this->pagination->paginate();
+    $this->call->view('users/index', $data);
+}
 
-        $this->call->view('users/index', $data);
-    }
 
     // ✅ Admin only
     public function create()

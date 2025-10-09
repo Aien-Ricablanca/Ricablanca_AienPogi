@@ -172,6 +172,11 @@
       <h2><?= ($logged_in_user['role'] === 'admin') ? 'Admin Dashboard' : 'User Dashboard'; ?></h2>
       <a href="<?= site_url('auth/logout'); ?>"><button class="logout-btn">Logout</button></a>
     </div>
+      <form method="get" action="<?= site_url('users'); ?>">
+    <input type="text" name="q" value="<?= isset($q) ? htmlspecialchars($q) : ''; ?>" placeholder="Search user...">
+    <button type="submit">Search</button>
+      </form>
+
 
     <?php if(!empty($logged_in_user)): ?>
       <div class="user-status">
