@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login | Gradient Glass</title>
+  <title>Login | Modern Green</title>
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -22,61 +22,23 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-      overflow: hidden;
+      background: #f8faf9;
     }
 
-    /* Floating gradient circles for depth */
-    .bg-circle {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.6;
-      animation: float 12s ease-in-out infinite alternate;
-      z-index: 0;
-    }
-    .bg-circle:nth-child(1) {
-      width: 250px;
-      height: 250px;
-      background: #ff9ff3;
-      top: 10%;
-      left: 15%;
-    }
-    .bg-circle:nth-child(2) {
-      width: 300px;
-      height: 300px;
-      background: #18dcff;
-      bottom: 15%;
-      right: 10%;
-      animation-delay: 2s;
-    }
-    @keyframes float {
-      from {
-        transform: translateY(0px);
-      }
-      to {
-        transform: translateY(-30px);
-      }
-    }
-
-    /* Login Card */
     .login {
-      position: relative;
       width: 380px;
       padding: 50px 40px;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 20px;
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
-      z-index: 2;
-      animation: fadeIn 1.2s ease;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e0e0e0;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+      animation: fadeIn 0.8s ease;
     }
 
     @keyframes fadeIn {
       from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(25px);
       }
       to {
         opacity: 1;
@@ -86,14 +48,13 @@
 
     .login h2 {
       text-align: center;
-      font-size: 2em;
+      font-size: 1.9em;
       font-weight: 600;
       margin-bottom: 25px;
-      color: #fff;
-      letter-spacing: 1px;
+      color: #2e7d32;
+      letter-spacing: 0.5px;
     }
 
-    /* Input Fields */
     .inputBox {
       position: relative;
       margin-bottom: 25px;
@@ -103,21 +64,22 @@
       width: 100%;
       padding: 14px 45px 14px 15px;
       font-size: 1em;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #333;
+      background: #f9f9f9;
+      border: 1px solid #cfd8dc;
       outline: none;
       border-radius: 10px;
       transition: 0.3s ease;
     }
 
     .inputBox input:focus {
-      background: rgba(255, 255, 255, 0.25);
-      border-color: #fff;
+      border-color: #4caf50;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
     }
 
     .inputBox input::placeholder {
-      color: #e0e0e0;
+      color: #999;
     }
 
     .toggle-password {
@@ -127,21 +89,19 @@
       transform: translateY(-50%);
       cursor: pointer;
       font-size: 1.1em;
-      color: #fff;
-      opacity: 0.8;
+      color: #777;
       transition: 0.3s;
     }
 
     .toggle-password:hover {
-      opacity: 1;
+      color: #2e7d32;
     }
 
-    /* Button */
     .login button {
       width: 100%;
       padding: 14px;
       border: none;
-      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      background: #4caf50;
       color: #fff;
       font-size: 1.1em;
       font-weight: 600;
@@ -149,25 +109,23 @@
       cursor: pointer;
       transition: 0.3s ease;
       text-transform: uppercase;
-      box-shadow: 0 0 10px rgba(37, 117, 252, 0.5);
     }
 
     .login button:hover {
-      background: linear-gradient(135deg, #2575fc, #6a11cb);
+      background: #388e3c;
       transform: translateY(-2px);
-      box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
     }
 
-    /* Error Message */
     .error-box {
-      background: rgba(255, 0, 0, 0.15);
-      color: #ffbcbc;
+      background: rgba(244, 67, 54, 0.08);
+      color: #b71c1c;
       padding: 10px;
       border-radius: 8px;
       margin-bottom: 15px;
       text-align: center;
       font-size: 0.9em;
-      border: 1px solid rgba(255, 100, 100, 0.3);
+      border: 1px solid rgba(244, 67, 54, 0.15);
     }
 
     .group {
@@ -177,25 +135,20 @@
 
     .group a {
       font-size: 0.95em;
-      color: #fff;
+      color: #2e7d32;
       text-decoration: none;
-      opacity: 0.8;
+      font-weight: 500;
       transition: 0.3s;
     }
 
     .group a:hover {
-      opacity: 1;
       text-decoration: underline;
+      color: #1b5e20;
     }
-
   </style>
 </head>
 <body>
-  <!-- Floating Gradient Circles -->
-  <div class="bg-circle"></div>
-  <div class="bg-circle"></div>
 
-  <!-- Login Card -->
   <div class="login">
     <h2>Login</h2>
 
@@ -220,7 +173,8 @@
 
     <div class="group">
       <p style="font-size: 0.9em;">
-        Don't have an account? <a href="<?= site_url('auth/register'); ?>">Register here</a>
+        Don't have an account?
+        <a href="<?= site_url('auth/register'); ?>">Register here</a>
       </p>
     </div>
   </div>
@@ -236,5 +190,6 @@
       this.classList.toggle('fa-eye-slash');
     });
   </script>
+
 </body>
 </html>
